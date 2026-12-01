@@ -6,7 +6,7 @@ import java.util.*;
 
 public class FindDuplicateNumberP {
     public static void main(String[] args) {
-        int[] array = {1, 3, 2, 4, 5, 4, 5};
+        int[] array = {1, 3, 2,5, 4, 5};
         findDuplicate(array);
         findDuplicateUsingHashSet(array);
         findDuplicatesUsingHashMap(array);
