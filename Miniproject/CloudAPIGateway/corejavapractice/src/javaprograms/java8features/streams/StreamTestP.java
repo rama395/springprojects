@@ -8,38 +8,29 @@ import java.util.stream.Stream;
 
 public class StreamTestP {
     public static void main(String[] args) {
-        List<Integer> list = new ArrayList<>();
-        list.add(0);
-        list.add(15);
-        list.add(10);
-        list.add(5);
-        list.add(30);
-        list.add(25);
-        list.add(20);
-        System.out.println(list);
-        List<Integer> list1 = list.stream().map(i -> i + 10).collect(Collectors.toList());
+        List<Integer> list1 = new ArrayList<>();
+        list1.add(0);
+        list1.add(15);
+        list1.add(10);
+        list1.add(5);
+        list1.add(30);
+        list1.add(25);
+        list1.add(20);
         System.out.println(list1);
-        long count = list.stream().filter(i -> i % 2 == 0).count();
-        System.out.println(count);
-        List<Integer> list2 = list.stream().sorted().collect(Collectors.toList());
+        List<Integer> list2 = list1.stream().map(i -> i + 10).collect(Collectors.toList());
         System.out.println(list2);
-        Comparator<Integer> comparator = (i1, i2) -> -i1.compareTo(i2);
-        List<Integer> list3 = list.stream().sorted(comparator).collect(Collectors.toList());
+        long count = list1.stream().filter(i -> i % 2 == 0).count();
+        System.out.println(count);
+        List<Integer> list3 = list1.stream().sorted().collect(Collectors.toList());
         System.out.println(list3);
-        Integer min = list.stream().min(comparator).get();
+        Comparator<Integer> comp = (i1, i2) -> -i1.compareTo(i2);
+        List<Integer> list4 = list1.stream().sorted(comp).collect(Collectors.toList());
+        System.out.println(list4);
+        Integer min = list1.stream().min(comp).get();
         System.out.println(min);
-        Integer max = list.stream().max(comparator).get();
+        Integer max = list1.stream().max(comp).get();
         System.out.println(max);
-        list.stream().forEach(i -> System.out.println(i));
-        list.stream().forEach(System.out::println);
-        Integer[] integers = list.stream().toArray(Integer[]::new);
-        for (Integer i : integers) {
-            System.out.println(i);
-        }
-        Stream s = Stream.of(99, 9999, 999, 999999);
-        s.forEach(System.out::println);
-        Double[] d = {10.0, 10.1, 10.2, 10.3};
-        Stream s1 = Stream.of(d);
-        s1.forEach(System.out::println);
+        list3.stream().forEach(i -> System.out.println(i));
+        list3.stream().forEach(System.out::println);
     }
 }
